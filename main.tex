@@ -1,0 +1,148 @@
+\documentclass[11pt, a4paper]{article}
+
+% ========== PACKAGES ==========
+\usepackage[utf8]{inputenc}      % Proper UTF-8 character encoding
+\usepackage[T1]{fontenc}         % Better font encoding for PDF
+\usepackage[margin=0.75in]{geometry}  % Set page margins
+\usepackage{xcolor}              % Allows using colors
+\usepackage{enumitem}            % Better control of lists
+\usepackage{hyperref}            % Clickable links (email, URLs)
+\usepackage{parskip}             % Better paragraph spacing
+\usepackage{titlesec}            % Custom section formatting
+\usepackage{microtype}           % Better typography (letter spacing)
+
+% ========== CUSTOM COLORS ==========
+\definecolor{accent}{RGB}{41, 128, 185}  % Blue for links/headers
+\definecolor{heading}{RGB}{44, 62, 80}   % Dark gray for section titles
+
+% ========== HYPERREF SETUP ==========
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    citecolor=accent,
+    pdfauthor={Your Name},
+    pdftitle={Your Name - Resume}
+}
+
+% ========== SECTION FORMATTING ==========
+\titleformat{\section}
+  {\large\bfseries\color{heading}}
+  {}
+  {0em}
+  {}
+  [\titlerule]
+  
+\titlespacing*{\section}
+  {0pt}
+  {12pt}
+  {6pt}
+
+% ========== LIST FORMATTING ==========
+\setlist[itemize]{leftmargin=*}    % Align bullets with text
+\setlist[itemize]{noitemsep}       % Remove extra space between items
+\setlist[itemize]{topsep=2pt}      % Small space before list starts
+
+% ========== CUSTOM COMMANDS ==========
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}
+}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-2pt}}
+
+% ========== DOCUMENT STARTS ==========
+\begin{document}
+
+% ========== HEADER SECTION ==========
+\begin{center}
+  {\Huge \textbf{Your Name}} \\[4pt]
+  \small
+  \href{mailto:your.email@domain.com}{your.email@domain.com} $|$
+  +1 (123) 456-7890 $|$
+  City, Country \\[2pt]
+  \href{https://github.com/username}{github.com/username} $|$
+  \href{https://linkedin.com/in/username}{linkedin.com/in/username} $|$
+  \href{https://yourwebsite.com}{yourwebsite.com}
+\end{center}
+
+% ========== EDUCATION SECTION ==========
+\section{Education}
+\begin{itemize}[leftmargin=*]
+  \resumeSubheading
+    {University Name}{Expected May 2024}
+    {Ph.D. in Computer Science}{City, Country}
+  \resumeItem{Dissertation: ``Title of Your Dissertation''}
+  \resumeItem{Advisor: Prof. Firstname Lastname}
+  \resumeItem{Relevant Coursework: Advanced Algorithms, Machine Learning, Distributed Systems}
+  
+  \resumeSubheading
+    {Another University}{May 2020}
+    {M.S. in Data Science}{City, Country}
+  \resumeItem{GPA: 3.9/4.0}
+  \resumeItem{Thesis: ``Machine Learning Approach to Problem Solving''}
+\end{itemize}
+
+% ========== EXPERIENCE SECTION ==========
+\section{Experience}
+\begin{itemize}[leftmargin=*]
+  \resumeSubheading
+    {Tech Company Inc.}{Jan 2023 -- Present}
+    {Senior Machine Learning Engineer}{San Francisco, CA}
+  \begin{itemize}
+    \resumeSubItem{Led development of distributed ML pipeline serving 10M+ daily requests}
+    \resumeSubItem{Reduced model inference latency by 40\% through optimization techniques}
+    \resumeSubItem{Technologies: PyTorch, Kubernetes, AWS, Python, Docker}
+  \end{itemize}
+  
+  \resumeSubheading
+    {AI Research Lab}{Sep 2020 -- Dec 2022}
+    {Research Assistant}{City, Country}
+  \begin{itemize}
+    \resumeSubItem{Published 3 papers at top conferences (NeurIPS, ICML)}
+    \resumeSubItem{Developed novel attention mechanism improving SOTA by 15\%}
+    \resumeSubItem{Supervised 2 Master's students on research projects}
+  \end{itemize}
+\end{itemize}
+
+% ========== TECHNICAL SKILLS SECTION ==========
+\section{Technical Skills}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Languages:} Python, Java, C++, SQL, JavaScript, Rust, Bash
+  \item \textbf{Frameworks:} PyTorch, TensorFlow, Django, React, Spring Boot, Apache Spark
+  \item \textbf{Tools:} Git, Docker, Kubernetes, AWS, LaTeX, GitHub Actions, Jenkins
+  \item \textbf{Concepts:} Machine Learning, Distributed Systems, Cloud Computing, NLP, Computer Vision
+\end{itemize}
+
+% ========== PROJECTS SECTION ==========
+\section{Projects}
+\begin{itemize}[leftmargin=*]
+  \resumeSubheading
+    {Open-Source ML Framework}{2022 -- Present}
+    {Personal Project}{}
+  \begin{itemize}
+    \resumeSubItem{Developed lightweight PyTorch alternative with automatic differentiation}
+    \resumeSubItem{500+ GitHub stars, used by 50+ developers worldwide}
+    \resumeSubItem{\href{https://github.com/username/project}{github.com/username/project}}
+  \end{itemize}
+  
+  \resumeSubheading
+    {Federated Learning Research}{2023}
+    {Academic Project}{}
+  \begin{itemize}
+    \resumeSubItem{Proposed algorithm reducing communication overhead by 60\%}
+    \resumeSubItem{Published at ICML 2023, code publicly available}
+  \end{itemize}
+\end{itemize}
+
+% ========== PUBLICATIONS SECTION (Optional) ==========
+%\section{Publications}
+%\begin{itemize}[leftmargin=*]
+%  \item \textbf{Your Name}, Co-author. ``Paper Title''. \textit{Conference Name}, 2023.
+%  \item \textbf{Your Name}, Co-author. ``Another Paper''. \textit{Journal Name}, 2022.
+%\end{itemize}
+
+\end{document}
