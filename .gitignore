@@ -1,26 +1,26 @@
-# LaTeX auxiliary files
+# LaTeX generated files
 *.aux
 *.log
 *.out
 *.toc
 *.fls
 *.fdb_latexmk
-*.bbl
-*.blg
-*.synctex.gz
 
-# PDF and other outputs
+# PDF and other output files
 *.pdf
 *.docx
 *.odt
 
-# OS files
-.DS_Store
-Thumbs.db
+# Backup files
+*.backup
+*.bak
 
-# Editors
-*.swp
-*.swo
+# Temporary files
 *~
-.idea/
-.vscode/
+
+# Section backups
+sections/*.bak
+sections/*.backup
+
+# Output directory
+output/

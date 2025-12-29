@@ -1,18 +1,22 @@
-# Makefile for LaTeX Resume - Professional Version
+.PHONY: all pdf clean open edit help sections
 
-# Primary target: compile PDF
+# Default target
+all: pdf open
+
+# PDF compilation
 pdf:
+	@echo "Compiling modular resume..."
 	pdflatex -interaction=nonstopmode main.tex
-	pdflatex -interaction=nonstopmode main.tex  # Run twice for hyperref
-	@echo "✅ PDF compiled successfully"
+	pdflatex -interaction=nonstopmode main.tex
+	@echo "✅ PDF compiled: main.pdf"
 
 # Clean auxiliary files
 clean:
-	rm -f *.aux *.log *.out *.toc *.fls *.fdb_latexmk
-	rm -f *.bbl *.blg *.run.xml *.synctex.gz
+	@rm -f *.aux *.log *.out *.toc *.fls *.fdb_latexmk
+	@rm -f *.bbl *.blg *.run.xml *.synctex.gz
 	@echo "🧹 Cleaned temporary files"
 
-# Open PDF (Linux)
+# Open PDF
 open:
 	@if [ -f "main.pdf" ]; then \
 	    xdg-open main.pdf 2>/dev/null || \
@@ -22,57 +26,42 @@ open:
 	    echo "⚠️  No PDF found. Run 'make pdf' first."; \
 	fi
 
-# One command: clean, compile, open
-all: clean pdf open
+# Edit sections
+edit:
+	@./edit_section.sh
 
-# Convert to other formats (requires pandoc)
-word:
-	@if command -v pandoc >/dev/null 2>&1; then \
-	    pandoc main.tex -o resume.docx; \
-	    echo "✅ DOCX created: resume.docx"; \
+# Update personal info
+personal:
+	@./update_personal.sh
+
+# List all sections
+sections:
+	@echo "Available sections in sections/ directory:"
+	@ls -la sections/*.tex | awk '{print $9}'
+	@echo ""
+	@echo "Edit with: nano sections/filename.tex"
+	@echo "Or use: ./edit_section.sh"
+
+# Create all formats
+allformats: pdf
+	@if command -v pandoc >/dev/null; then \
+	    echo "Creating DOCX..."; \
+	    pandoc main.tex -o resume.docx 2>/dev/null && echo "✅ DOCX: resume.docx"; \
+	    echo "Creating ODT..."; \
+	    pandoc main.tex -o resume.odt 2>/dev/null && echo "✅ ODT: resume.odt"; \
 	else \
-	    echo "❌ pandoc not installed. Install with: sudo apt install pandoc"; \
+	    echo "❌ pandoc not installed. Install: sudo apt install pandoc"; \
 	fi
 
-odt:
-	@if command -v pandoc >/dev/null 2>&1; then \
-	    pandoc main.tex -o resume.odt; \
-	    echo "✅ ODT created: resume.odt"; \
-	else \
-	    echo "❌ pandoc not installed."; \
-	fi
-
-# Help message
+# Help
 help:
 	@echo "Available commands:"
-	@echo "  make pdf    - Compile LaTeX to PDF"
-	@echo "  make clean  - Remove temporary files"
-	@echo "  make open   - Open the PDF file"
-	@echo "  make all    - Clean + PDF + Open (recommended)"
-	@echo "  make word   - Convert to DOCX (requires pandoc)"
-	@echo "  make odt    - Convert to ODT (requires pandoc)"
-	@echo "  make help   - Show this message"
-
-# Format conversion targets
-docx:
-	@echo "Creating DOCX (Word) version..."
-	@if command -v pandoc >/dev/null 2>&1; then \
-		./convert_to_word.sh; \
-	else \
-		echo "❌ pandoc not installed. Run: sudo apt install pandoc"; \
-	fi
-
-odt:
-	@echo "Creating ODT (OpenDocument) version..."
-	@if command -v pandoc >/dev/null 2>&1; then \
-		pandoc main.tex -o resume.odt 2>/dev/null && \
-		echo "✅ Created resume.odt" || \
-		echo "⚠️  ODT created with possible formatting issues"; \
-	else \
-		echo "❌ pandoc not installed."; \
-	fi
-
-# Convert all formats
-allformats: pdf docx odt 
-	@echo "✅ All formats created"
-	@ls -la *.pdf *.docx *.odt *.txt 2>/dev/null | awk '{print $$9}'
+	@echo "  make           - Compile and open PDF"
+	@echo "  make pdf       - Compile LaTeX to PDF"
+	@echo "  make clean     - Remove temporary files"
+	@echo "  make open      - Open the PDF"
+	@echo "  make edit      - Edit a section (interactive)"
+	@echo "  make personal  - Update personal information"
+	@echo "  make sections  - List all section files"
+	@echo "  make allformats- Create PDF, DOCX, and ODT"
+	@echo "  make help      - Show this help"
