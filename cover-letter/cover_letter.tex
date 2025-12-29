@@ -1,0 +1,110 @@
+\documentclass[11pt, a4paper]{article}
+
+% ========== SHARED SETTINGS ==========
+% Reuse the exact same settings as your resume
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{zi4}
+\usepackage[protrusion=true, expansion=true]{microtype}
+\SetTracking{encoding=*, shape=sc}{40}
+\spaceskip=0.35em plus 0.15em minus 0.1em
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}  % Slightly larger margins for letter
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+
+% ========== SHARED COLORS ==========
+\definecolor{primary}{RGB}{46, 125, 175}
+\definecolor{secondary}{RGB}{60, 60, 60}
+\definecolor{accent}{RGB}{190, 80, 70}
+\definecolor{linkblue}{RGB}{30, 100, 180}
+
+% ========== HYPERREF SETUP ==========
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkblue,
+    urlcolor=linkblue,
+    citecolor=linkblue,
+    pdfauthor={Your Name},
+    pdftitle={Your Name - Cover Letter}
+}
+
+% ========== CUSTOM COMMANDS ==========
+\newcommand{\tech}[1]{\texttt{\textbf{#1}}}
+\newcommand{\icon}[1]{\textcolor{accent}{\faIcon{#1}}\hspace{4pt}}
+
+% Load personal information from resume
+\input{../sections/personal}
+
+% ========== COVER LETTER SPECIFIC ==========
+% Date format for letters
+\usepackage[us]{datetime}
+\newdateformat{monthyear}{\monthname[\THEMONTH] \THEYEAR}
+
+% Better looking horizontal rule
+\newcommand{\letterrule}{\noindent\rule{\textwidth}{0.5pt}}
+
+% ========== DOCUMENT STARTS ==========
+\begin{document}
+
+% ========== LETTER HEADER ==========
+% Use the shared header from personal.tex
+\printLetterHeader
+
+% ========== RECIPIENT INFO ==========
+% Date (right aligned)
+\begin{flushright}
+  \monthyear\today
+\end{flushright}
+
+\vspace{10pt}
+
+% Hiring manager/company info
+\begin{tabular}{@{} l}
+  \textbf{Hiring Manager Name} \\
+  \textbf{Company Name} \\
+  Company Address Line 1 \\
+  Company Address Line 2 \\
+  City, State ZIP Code
+\end{tabular}
+
+\vspace{20pt}
+
+% ========== LETTER BODY ==========
+% Salutation
+Dear Hiring Manager,
+
+\vspace{12pt}
+
+% Opening paragraph
+I am writing to express my enthusiastic interest in the [Position Title] position at [Company Name], which I discovered through [Source, e.g., LinkedIn, Company Website, etc.]. With [Number] years of experience in [Your Field/Area], particularly in [Specific Skill/Technology Mentioned in Job Posting], I am confident in my ability to contribute significantly to your team.
+
+% Middle paragraph 1 - Connect experience to job requirements
+In my current role as [Your Current/Most Recent Position] at [Current Company], I have successfully [Achievement or Responsibility Relevant to Job]. For example, I [Specific Example or Project]. This experience has equipped me with [Specific Skill or Knowledge] that aligns directly with the requirements for this position, particularly your need for someone who can [Specific Requirement from Job Posting].
+
+% Middle paragraph 2 - Highlight relevant skills
+My technical expertise includes [Key Skill 1], [Key Skill 2], and [Key Skill 3], which I understand are crucial for this role. At [Previous Company], I [Another Relevant Achievement] using [Specific Technologies], resulting in [Quantifiable Result]. I am particularly drawn to [Company Name] because of [Specific Reason Related to Company's Work, Values, or Projects].
+
+% Closing paragraph
+I have attached my resume for your review, which provides further details about my qualifications. I am eager to bring my skills in [Key Skill] and passion for [Industry/Field] to the team at [Company Name]. I am available for an interview at your earliest convenience and would welcome the opportunity to discuss how I can contribute to your organization.
+
+\vspace{20pt}
+
+% Closing
+Sincerely,\\
+\vspace{20pt}
+\includegraphics[height=1cm]{signature.png} % Optional: add signature image
+\vspace{10pt}
+\textbf{\myName}
+
+% ========== ENCLOSURES ==========
+\vfill
+\noindent
+\textit{Enclosures: Resume}
+
+\end{document}

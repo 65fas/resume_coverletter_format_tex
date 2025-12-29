@@ -65,3 +65,40 @@ help:
 	@echo "  make sections  - List all section files"
 	@echo "  make allformats- Create PDF, DOCX, and ODT"
 	@echo "  make help      - Show this help"
+
+# ========== COVER LETTER TARGETS ==========
+cover-template:
+	@echo "Opening cover letter template..."
+	@nano cover-letter/cover_letter.tex
+
+cover-new:
+	@./generate_cover_letter.sh
+
+cover-compile:
+	@if [ -f "cover-letter/cover_letter.tex" ]; then \
+	    echo "Compiling cover letter..."; \
+	    cd cover-letter && pdflatex -interaction=nonstopmode cover_letter.tex; \
+	    cd ..; \
+	    echo "✅ Cover letter: cover-letter/cover_letter.pdf"; \
+	else \
+	    echo "❌ No cover letter template found. Run 'make cover-new' first."; \
+	fi
+
+cover-open:
+	@if [ -f "cover-letter/cover_letter.pdf" ]; then \
+	    xdg-open cover-letter/cover_letter.pdf 2>/dev/null || \
+	    echo "📄 Cover letter: cover-letter/cover_letter.pdf"; \
+	else \
+	    echo "⚠️  No cover letter PDF. Run 'make cover-compile' first."; \
+	fi
+
+# Build both resume and cover letter
+all-docs: pdf cover-compile
+	@echo "✅ All documents compiled"
+	@echo "  Resume: main.pdf"
+	@echo "  Cover letter: cover-letter/cover_letter.pdf"
+
+# Clean everything
+clean-all: clean
+	@cd cover-letter && rm -f *.aux *.log *.out *.pdf 2>/dev/null || true
+	@echo "🧹 Cleaned all documents"
