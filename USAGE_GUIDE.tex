@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{booktabs}
+
+% Colors
+\definecolor{primary}{RGB}{46, 125, 175}
+\definecolor{accent}{RGB}{190, 80, 70}
+\definecolor{codebg}{RGB}{245, 245, 250}
+
+% Code listing style
+\lstset{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    framerule=0pt,
+    framesep=5pt,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{primary},
+    commentstyle=\color{gray},
+    stringstyle=\color{accent},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    numbers=none
+}
+
+\title{\textbf{LaTeX Resume \& Cover Letter System} \\ Complete Usage Guide}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+    \textbf{System Status:} \textcolor{primary}{\textbf{READY}} \\
+    \small Last updated: \today
+\end{center}
+
+\vspace{20pt}
+
+\section*{Quick Start}
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{Install:} \texttt{sudo apt install texlive-latex-base texlive-fonts-extra pandoc}
+    \item \textbf{Edit:} \texttt{./update\_personal.sh}
+    \item \textbf{Build:} \texttt{make all-docs}
+    \item \textbf{Use:} \texttt{./manage\_docs.sh}
+\end{enumerate}
+
+\section{Project Structure}
+
+\begin{verbatim}
+/resume/
+├── sections/           # Modular content files
+│   ├── personal.tex    # Contact info (SHARED)
+│   ├── summary.tex     # Professional summary
+│   ├── experience.tex  # Work experience
+│   ├── skills.tex      # Technical skills
+│   ├── projects.tex    # Projects
+│   ├── education.tex   # Education
+│   └── optional.tex    # Optional sections
+├── cover-letter/       # Cover letter system
+│   ├── cover_letter.tex
+│   └── output/
+├── main.tex            # Resume main document
+├── Makefile            # Build automation
+├── manage_docs.sh      # Main management script
+├── edit_section.sh     # Edit resume sections
+├── update_personal.sh  # Update contact info
+└── generate_cover_letter.sh
+\end{verbatim}
+
+\section{Essential Commands}
+
+\subsection{Build Commands (Makefile)}
+
+\begin{lstlisting}[language=bash]
+# Resume
+make pdf              # Compile resume to PDF
+make clean            # Clean temporary files
+make open             # Open resume PDF
+
+# Cover Letter
+make cover-compile    # Compile cover letter
+make cover-open       # Open cover letter PDF
+
+# Both documents
+make all-docs         # Compile both resume and cover letter
+make clean-all        # Clean all files
+
+# Format conversion
+make allformats       # Create PDF, DOCX, and ODT
+
+# Usage guide
+make usage-guide      # Create this guide
+make usage-open       # Open this guide
+\end{lstlisting}
+
+\subsection{Management Scripts}
+
+\begin{lstlisting}[language=bash]
+# Main menu (recommended)
+./manage_docs.sh
+
+# Edit specific sections
+./edit_section.sh            # Interactive menu for resume
+./update_personal.sh         # Update contact info only
+
+# Cover letters
+./generate_cover_letter.sh   # Create new cover letter
+\end{lstlisting}
+
+\section{Workflow Examples}
+
+\subsection{Daily Editing}
+
+\begin{lstlisting}[language=bash]
+# Option A: Use the main menu
+./manage_docs.sh
+
+# Option B: Direct commands
+./edit_section.sh          # Edit resume sections
+./update_personal.sh       # Update contact info
+make clean && make pdf     # Compile and view
+\end{lstlisting}
+
+\subsection{Apply for a Job}
+
+\begin{lstlisting}[language=bash]
+# 1. Create custom cover letter
+./generate_cover_letter.sh
+
+# 2. Edit the generated cover letter
+nano cover-letter/output/Company_Cover_Letter.tex
+
+# 3. Compile both documents
+make all-docs
+
+# 4. Send PDFs to employer
+\end{lstlisting}
+
+\section{File Locations \& Editing}
+
+\subsection{What to Edit Where}
+
+\begin{tabular}{@{}p{0.3\textwidth}p{0.65\textwidth}@{}}
+\toprule
+\textbf{File/Folder} & \textbf{Purpose} \\
+\midrule
+\texttt{sections/personal.tex} & Contact info (SHARED for both documents) \\
+\texttt{sections/experience.tex} & Work experience (edit this for job history) \\
+\texttt{sections/skills.tex} & Technical skills (update with your tech stack) \\
+\texttt{sections/projects.tex} & Projects (showcase your work) \\
+\texttt{cover-letter/cover\_letter.tex} & Cover letter template (base template) \\
+\texttt{cover-letter/output/} & Generated cover letters (custom per job) \\
+\texttt{main.tex} & Resume main file (DO NOT EDIT for content) \\
+\texttt{Makefile} & Build commands (automation) \\
+\bottomrule
+\end{tabular}
+
+\subsection{Quick Edit Commands}
+
+\begin{lstlisting}[language=bash]
+# Edit personal/contact info
+nano sections/personal.tex
+
+# Edit work experience
+nano sections/experience.tex
+
+# Edit skills
+nano sections/skills.tex
+
+# Edit the main cover letter template
+nano cover-letter/cover_letter.tex
+\end{lstlisting}
+
+\section{Format Conversion}
+
+\subsection{To Word/DOCX}
+
+\begin{lstlisting}[language=bash]
+# Interactive conversion
+./convert_to_word.sh
+
+# Or use Makefile
+make allformats  # Creates PDF, DOCX, ODT
+\end{lstlisting}
+
+\subsection{Output Files Created}
+
+\begin{tabular}{@{}p{0.15\textwidth}p{0.3\textwidth}p{0.45\textwidth}@{}}
+\toprule
+\textbf{Format} & \textbf{Purpose} & \textbf{Recommendation} \\
+\midrule
+\textbf{PDF} & Perfect LaTeX formatting & \textbf{RECOMMENDED} for applications \\
+DOCX & Microsoft Word & Use only when explicitly requested \\
+ODT & OpenDocument format & LibreOffice/OpenOffice \\
+TXT & Plain text version & For ATS systems \\
+\bottomrule
+\end{tabular}
+
+\section{Troubleshooting}
+
+\subsection{Common Issues \& Fixes}
+
+\subsubsection*{"LaTeX Error: File not found"}
+\begin{lstlisting}[language=bash]
+sudo apt install texlive-fonts-extra
+make clean
+\end{lstlisting}
+
+\subsubsection*{"pandoc not found" for DOCX conversion}
+\begin{lstlisting}[language=bash]
+sudo apt install pandoc
+\end{lstlisting}
+
+\subsubsection*{Compilation warnings/errors}
+\begin{lstlisting}[language=bash]
+make clean        # ALWAYS clean first
+make pdf          # Run twice for references
+tail -50 main.log # Check error messages
+\end{lstlisting}
+
+\subsection{Check Logs}
+\begin{lstlisting}[language=bash]
+# View LaTeX errors
+tail -50 main.log
+
+# Check for missing packages
+grep "Error\|Warning\|!" main.log
+
+# Check cover letter compilation
+tail -50 cover-letter/cover_letter.log
+\end{lstlisting}
+
+\section{Best Practices}
+
+\subsection{For Job Applications}
+\begin{enumerate}[leftmargin=*,nosep]
+    \item \textbf{Always send PDF} - preserves formatting
+    \item \textbf{Use DOCX only} when explicitly requested
+    \item \textbf{Name files professionally}: \texttt{FirstName\_LastName\_Resume.pdf}
+    \item \textbf{Keep cover letters} in same folder for each application
+    \item \textbf{Test with ATS} - use standard section headings
+\end{enumerate}
+
+\section{Quick Reference Card}
+
+\subsection{Most Used Commands}
+\begin{center}
+\begin{tabular}{|p{0.8\textwidth}|}
+\hline
+\textbf{QUICK REFERENCE} \\
+\hline
+\texttt{./manage\_docs.sh} \quad \# Main menu \\
+\texttt{make all-docs} \quad \# Build both \\
+\texttt{make clean \&\& make pdf} \quad \# Clean compile \\
+\texttt{./edit\_section.sh} \quad \# Edit resume \\
+\texttt{./generate\_cover\_letter.sh} \quad \# New cover letter \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Directory Quick Guide}
+\begin{center}
+\begin{tabular}{|p{0.8\textwidth}|}
+\hline
+\texttt{sections/} \quad $\rightarrow$ Edit these for resume content \\
+\texttt{cover-letter/} \quad $\rightarrow$ Cover letters go here \\
+\texttt{output/} \quad $\rightarrow$ Generated PDFs \\
+\texttt{main.tex} \quad $\rightarrow$ DON'T edit for content \\
+\texttt{Makefile} \quad $\rightarrow$ Build commands \\
+\texttt{*.sh} \quad $\rightarrow$ Management scripts \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Adding New Sections}
+
+\subsection{Example: Add Certifications}
+Create or edit \texttt{sections/optional.tex}:
+
+\begin{lstlisting}[language=TeX]
+\section{Certifications}
+\begin{itemize}
+  \item \textbf{AWS Solutions Architect} -- Associate (2023)
+  \item \textbf{Google Professional ML Engineer} (2022)
+  \item \textbf{CNCF Kubernetes Administrator} (2021)
+\end{itemize}
+\end{lstlisting}
+
+\subsection{Example: Add Publications}
+\begin{lstlisting}[language=TeX]
+\section{Publications}
+\begin{itemize}
+  \item \textbf{Your Name}, Co-author. "Paper Title". 
+        \textit{Conference Name}, 2023.
+  \item \textbf{Your Name}, Co-author. "Another Paper". 
+        \textit{Journal Name}, 2022.
+\end{itemize}
+\end{lstlisting}
+
+\section{Need Help?}
+
+\subsection{Check These First}
+\begin{itemize}[leftmargin=*,nosep]
+    \item Run \texttt{make clean} before compiling
+    \item Check \texttt{tail -50 main.log} for errors
+    \item Ensure all packages: \texttt{sudo apt install texlive-fonts-extra}
+    \item Update personal info in \texttt{sections/personal.tex}
+\end{itemize}
+
+\subsection{Online Resources}
+\begin{itemize}[leftmargin=*]
+    \item \href{https://en.wikibooks.org/wiki/LaTeX}{LaTeX Wikibook} - Comprehensive documentation
+    \item \href{https://www.overleaf.com/learn}{Overleaf} - Online LaTeX editor \& tutorials
+    \item \href{https://ctan.org/}{CTAN} - LaTeX package repository
+    \item \href{https://github.com/posquit0/Awesome-CV}{Awesome CV} - More LaTeX templates
+\end{itemize}
+
+\vfill
+\begin{center}
+\rule{0.8\textwidth}{0.5pt}\\
+\textbf{LaTeX Resume System v1.0} \\
+\textit{Professional documents made easy} \\
+\vspace{5pt}
+Run \texttt{make all-docs} to compile your resume and cover letter
+\end{center}
+
+\end{document}

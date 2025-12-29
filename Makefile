@@ -98,7 +98,40 @@ all-docs: pdf cover-compile
 	@echo "  Resume: main.pdf"
 	@echo "  Cover letter: cover-letter/cover_letter.pdf"
 
+# Clean usage guide files
+clean-usage:
+	@rm -f USAGE_GUIDE.aux USAGE_GUIDE.log USAGE_GUIDE.out USAGE_GUIDE.toc
+	@rm -f USAGE_GUIDE.fls USAGE_GUIDE.fdb_latexmk USAGE_GUIDE.synctex.gz
+	@echo "🧹 Cleaned usage guide temporary files"
+
 # Clean everything
 clean-all: clean
 	@cd cover-letter && rm -f *.aux *.log *.out *.pdf 2>/dev/null || true
+	@rm -f USAGE_GUIDE.aux USAGE_GUIDE.log USAGE_GUIDE.out USAGE_GUIDE.toc 2>/dev/null || true
+	@rm -f USAGE_GUIDE.fls USAGE_GUIDE.fdb_latexmk 2>/dev/null || true
 	@echo "🧹 Cleaned all documents"
+
+# ========== USAGE GUIDE TARGETS ==========
+usage-guide:
+	@echo "Creating comprehensive usage guide..."
+	@if [ -f "USAGE_GUIDE.tex" ]; then \
+	    pdflatex -interaction=nonstopmode USAGE_GUIDE.tex; \
+	    pdflatex -interaction=nonstopmode USAGE_GUIDE.tex; \
+	    if [ -f "USAGE_GUIDE.pdf" ]; then \
+	        echo "✅ Usage guide: USAGE_GUIDE.pdf"; \
+	        echo "   Pages: $$(pdfinfo USAGE_GUIDE.pdf 2>/dev/null | grep Pages | awk '{print $$2}' || echo 'Unknown')"; \
+	    else \
+	        echo "❌ Failed to create usage guide. Check USAGE_GUIDE.log"; \
+	    fi; \
+	else \
+	    echo "❌ USAGE_GUIDE.tex not found."; \
+	    echo "   Run: curl -O https://example.com/USAGE_GUIDE.tex"; \
+	fi
+
+usage-open:
+	@if [ -f "USAGE_GUIDE.pdf" ]; then \
+	    xdg-open USAGE_GUIDE.pdf 2>/dev/null || \
+	    echo "📘 Guide: USAGE_GUIDE.pdf (open manually)"; \
+	else \
+	    echo "⚠️  No usage guide found. Run 'make usage-guide' first."; \
+	fi
