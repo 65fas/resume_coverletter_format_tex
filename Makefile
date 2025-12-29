@@ -52,3 +52,27 @@ help:
 	@echo "  make word   - Convert to DOCX (requires pandoc)"
 	@echo "  make odt    - Convert to ODT (requires pandoc)"
 	@echo "  make help   - Show this message"
+
+# Format conversion targets
+docx:
+	@echo "Creating DOCX (Word) version..."
+	@if command -v pandoc >/dev/null 2>&1; then \
+		./convert_to_word.sh; \
+	else \
+		echo "❌ pandoc not installed. Run: sudo apt install pandoc"; \
+	fi
+
+odt:
+	@echo "Creating ODT (OpenDocument) version..."
+	@if command -v pandoc >/dev/null 2>&1; then \
+		pandoc main.tex -o resume.odt 2>/dev/null && \
+		echo "✅ Created resume.odt" || \
+		echo "⚠️  ODT created with possible formatting issues"; \
+	else \
+		echo "❌ pandoc not installed."; \
+	fi
+
+# Convert all formats
+allformats: pdf docx odt 
+	@echo "✅ All formats created"
+	@ls -la *.pdf *.docx *.odt *.txt 2>/dev/null | awk '{print $$9}'

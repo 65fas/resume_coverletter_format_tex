@@ -1,0 +1,39 @@
+% ========== EXPERIENCE SECTION ==========
+\section{Experience}
+
+% Experience entry template
+\newcommand{\experienceEntry}[4]{%
+  \vspace{10pt}
+  \noindent
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{\large #1} & \textbf{\color{secondary} #2} \\
+    \textit{\color{primary} \large #3} & \textit{\color{secondary} \small #4} \\
+  \end{tabular*}
+  \vspace{6pt}
+}
+
+% Your actual experience entries
+\experienceEntry{Senior Machine Learning Engineer}{January 2023 -- Present}
+{Tech Company Inc.}{San Francisco, California}
+\begin{itemize}
+  \item Designed and implemented a distributed ML inference platform processing 
+        over \textbf{10 million requests daily} with 99.9\% uptime
+  \item Optimized model serving pipeline, achieving \textbf{40\% reduction} in 
+        inference latency through quantization and parallel processing
+  \item Led migration from monolithic architecture to microservices, improving 
+        deployment frequency by \textbf{300\%}
+  \item Technologies: \tech{PyTorch}, \tech{Kubernetes}, \tech{AWS}, 
+        \tech{Docker}, \tech{Python}, \tech{TensorFlow}
+\end{itemize}
+
+\experienceEntry{Software Engineer}{September 2020 -- December 2022}
+{AI Research Laboratory}{City, Country}
+\begin{itemize}
+  \item Developed a distributed training framework adopted by \textbf{50+} 
+        researchers for large-scale experiments
+  \item Contributed to major open-source projects including \tech{PyTorch} 
+        and \tech{HuggingFace Transformers}
+  \item Implemented comprehensive CI/CD pipelines reducing average build times 
+        by \textbf{60\%}
+  \item Mentored two graduate interns; both received full-time return offers
+\end{itemize}

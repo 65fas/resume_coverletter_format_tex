@@ -1,0 +1,50 @@
+% ========== PERSONAL INFORMATION ==========
+% This file contains your personal/contact information
+
+% Your basic info
+\newcommand{\myName}{Your Name}
+\newcommand{\myEmail}{your.email@domain.com}
+\newcommand{\myPhone}{+1 (123) 456-7890}
+\newcommand{\myLocation}{City, Country}
+\newcommand{\myGitHub}{username}
+
+% Don't edit below this line unless you know what you're doing
+\newcommand{\printHeader}{%
+  % Your name centered at top
+  \begin{center}
+    {\fontsize{28}{34}\selectfont\bfseries \textcolor{secondary}{\myName}}
+  \end{center}
+  
+  % First row: Email | Phone | Location (all centered)
+  \vspace{10pt}
+  \begin{center}
+    \begin{tabular}{c c c}
+      % Email column
+      \parbox{0.3\textwidth}{\centering
+        \icon{envelope}\\
+        \href{mailto:\myEmail}{\myEmail}
+      } &
+      % Phone column (centered under name)
+      \parbox{0.3\textwidth}{\centering
+        \icon{phone}\\
+        \myPhone
+      } &
+      % Location column
+      \parbox{0.3\textwidth}{\centering
+        \icon{map-marker-alt}\\
+        \myLocation
+      }
+    \end{tabular}
+  \end{center}
+  
+  % Second row: GitHub centered (aligned with phone/name)
+  \vspace{8pt}
+  \begin{center}
+    \parbox{0.3\textwidth}{\centering
+      \icon{github}\\
+      \href{https://github.com/\myGitHub}{github.com/\myGitHub}
+    }
+  \end{center}
+  
+  \vspace{20pt}
+}

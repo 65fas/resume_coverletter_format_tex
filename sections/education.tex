@@ -1,0 +1,25 @@
+% ========== EDUCATION SECTION ==========
+\section{Education}
+
+% Education entry template
+\newcommand{\educationEntry}[4]{%
+  \vspace{10pt}
+  \noindent
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{\large #1} & \textbf{\color{secondary} #2} \\
+    \textit{\color{primary} \large #3} & \textit{\color{secondary} \small #4} \\
+  \end{tabular*}
+  \vspace{6pt}
+}
+
+% Your actual education entries
+\educationEntry{Bachelor of Science in Computer Science}{2016 -- 2020}
+{University of Technology}{City, Country}
+\begin{itemize}
+  \item Graduated \textit{Magna Cum Laude}, GPA: 3.8/4.0
+  \item Relevant coursework: Distributed Systems, Machine Learning, 
+        Database Design, Operating Systems, Computer Networks
+  \item Senior Thesis: ``Design and Implementation of a Distributed File System 
+        Supporting 10,000+ Concurrent Users''
+  \item Activities: Programming Team Captain, Open Source Club President
+\end{itemize}

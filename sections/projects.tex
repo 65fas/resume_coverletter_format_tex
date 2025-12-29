@@ -1,0 +1,35 @@
+% ========== PROJECTS SECTION ==========
+\section{Projects}
+
+% Project entry template
+\newcommand{\projectEntry}[4]{%
+  \vspace{10pt}
+  \noindent
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{\large #1} & \textbf{\color{secondary} #2} \\
+    \textit{\color{primary} \large #3} & \textit{\color{secondary} \small #4} \\
+  \end{tabular*}
+  \vspace{6pt}
+}
+
+% Your actual project entries
+\projectEntry{Open-Source Infrastructure Monitoring}{2022 -- Present}
+{Personal Project}{}
+\begin{itemize}
+  \item Built a real-time monitoring solution for distributed systems, 
+        garnering \textbf{500+ stars} on GitHub
+  \item Currently used by several startups and small teams for 
+        infrastructure observability
+  \item \icon{github} \href{https://github.com/\myGitHub/monitoring-tool}
+        {github.com/\myGitHub/monitoring-tool}
+\end{itemize}
+
+\projectEntry{High-Performance Distributed Task Queue}{2023}
+{Academic Project}{}
+\begin{itemize}
+  \item Implemented a task queue system in Go capable of processing 
+        \textbf{10,000 tasks per second} on modest hardware
+  \item Featured in the \textit{Go Weekly} newsletter for innovative 
+        concurrency patterns
+  \item Source code publicly available with comprehensive documentation
+\end{itemize}

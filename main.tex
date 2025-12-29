@@ -1,16 +1,11 @@
 \documentclass[11pt, a4paper]{article}
 
 % ========== FONT SETTINGS ==========
-% Libertine font family - very readable, elegant, good for print
-\usepackage{libertine}           % Linux Libertine (serif) for body text
-\usepackage[libertine]{newtxmath} % Matching math font
-\usepackage{zi4}                 % Inconsolata for monospace (code)
-
-% Enhance typography with microtype
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{zi4}
 \usepackage[protrusion=true, expansion=true]{microtype}
-\SetTracking{encoding=*, shape=sc}{40}  % Slightly increased letter spacing
-
-% Increase word spacing for better readability
+\SetTracking{encoding=*, shape=sc}{40}
 \spaceskip=0.35em plus 0.15em minus 0.1em
 
 % ========== OTHER PACKAGES ==========
@@ -25,11 +20,10 @@
 \usepackage{hyperref}
 
 % ========== CUSTOM COLORS ==========
-% Colors that work well with Libertine's warm tone
-\definecolor{primary}{RGB}{46, 125, 175}     % Soft blue
-\definecolor{secondary}{RGB}{60, 60, 60}     % Warm dark gray
-\definecolor{accent}{RGB}{190, 80, 70}       % Warm red for highlights
-\definecolor{linkblue}{RGB}{30, 100, 180}    % Blue for links
+\definecolor{primary}{RGB}{46, 125, 175}
+\definecolor{secondary}{RGB}{60, 60, 60}
+\definecolor{accent}{RGB}{190, 80, 70}
+\definecolor{linkblue}{RGB}{30, 100, 180}
 
 % ========== HYPERREF SETUP ==========
 \hypersetup{
@@ -42,7 +36,6 @@
 }
 
 % ========== SECTION FORMATTING ==========
-% Libertine works well with slightly larger, bolder sections
 \titleformat{\section}
   {\Large\bfseries\color{secondary}}
   {}
@@ -52,11 +45,10 @@
   
 \titlespacing*{\section}
   {0pt}
-  {24pt}  % Generous space before section
-  {12pt}  % Good space after section
+  {24pt}
+  {12pt}
 
 % ========== LIST FORMATTING ==========
-% Slightly larger font for content (changed from \small to \normalsize)
 \setlist[itemize]{
   leftmargin=*,
   nosep,
@@ -64,7 +56,7 @@
   topsep=10pt,
   after=\vspace{8pt},
   label=\textcolor{accent}{\faIcon{caret-right}},
-  font=\normalsize  % This makes content text larger
+  font=\normalsize
 }
 
 \setlist[enumerate]{
@@ -73,145 +65,29 @@
   itemsep=6pt,
   topsep=10pt,
   after=\vspace{8pt},
-  font=\normalsize  % Larger font for enumerated lists too
+  font=\normalsize
 }
 
 % ========== CUSTOM COMMANDS ==========
-% Libertine-specific formatting
-\newcommand{\tech}[1]{\texttt{\textbf{#1}}}  % Uses Inconsolata (zi4)
-\newcommand{\icon}[1]{\textcolor{accent}{\faIcon{#1}}\hspace{6pt}}
+\newcommand{\tech}[1]{\texttt{\textbf{#1}}}
+\newcommand{\icon}[1]{\textcolor{accent}{\faIcon{#1}}\hspace{4pt}}
 
-% Modified jobentry command with larger company name font
-\newcommand{\jobentry}[4]{%
-  \vspace{10pt}
-  \noindent
-  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-    % Role/Title - unchanged
-    \textbf{\large #1} & \textbf{\color{secondary} #2} \\
-    % Company/Org - SAME COLOR as role, slightly larger font (\large)
-    \textit{\color{primary} \large #3} & \textit{\color{secondary} \small #4} \\
-  \end{tabular*}
-  \vspace{6pt}
-}
+% ========== LOAD MODULAR SECTIONS ==========
+% Load personal information (must come first as it defines \myName, etc.)
+\input{sections/personal}
 
 % ========== DOCUMENT STARTS ==========
 \begin{document}
 
-% ========== HEADER SECTION ==========
-\begin{center}
-  {\fontsize{28}{34}\selectfont\bfseries \textcolor{secondary}{Your Name}} \\[10pt]
-  
-  \normalsize
-  \icon{envelope} \href{mailto:your.email@domain.com}{your.email@domain.com} 
-  \hspace{20pt}|\hspace{20pt}
-  \icon{phone} +1 (123) 456-7890
-  \hspace{20pt}|\hspace{20pt}
-  \icon{map-marker-alt} City, Country \\[8pt]
-  
-  \icon{github} \href{https://github.com/username}{github.com/username}
-  \hspace{20pt}|\hspace{20pt}
-  \icon{linkedin} \href{https://linkedin.com/in/username}{linkedin.com/in/username}
-  \hspace{20pt}|\hspace{20pt}
-  \icon{globe} \href{https://yourwebsite.com}{yourwebsite.com}
-\end{center}
+% Print the header (from personal.tex)
+\printHeader
 
-\vspace{20pt}
-
-% ========== SUMMARY SECTION ==========
-\section{Summary}
-Senior Software Engineer with extensive experience designing and implementing 
-scalable distributed systems. Proficient in \tech{Python}, \tech{Go}, and 
-modern cloud infrastructure. Committed to writing clean, maintainable code 
-and mentoring emerging engineers. Strong background in both technical 
-implementation and system architecture.
-
-% ========== EXPERIENCE SECTION ==========
-\section{Experience}
-
-\jobentry{Senior Machine Learning Engineer}{January 2023 -- Present}
-{Tech Company Inc.}{San Francisco, California}
-\begin{itemize}
-  \item Designed and implemented a distributed ML inference platform processing 
-        over \textbf{10 million requests daily} with 99.9\% uptime
-  \item Optimized model serving pipeline, achieving \textbf{40\% reduction} in 
-        inference latency through quantization and parallel processing
-  \item Led migration from monolithic architecture to microservices, improving 
-        deployment frequency by \textbf{300\%}
-  \item Technologies: \tech{PyTorch}, \tech{Kubernetes}, \tech{AWS}, 
-        \tech{Docker}, \tech{Python}, \tech{TensorFlow}
-\end{itemize}
-
-\jobentry{Software Engineer}{September 2020 -- December 2022}
-{AI Research Laboratory}{City, Country}
-\begin{itemize}
-  \item Developed a distributed training framework adopted by \textbf{50+} 
-        researchers for large-scale experiments
-  \item Contributed to major open-source projects including \tech{PyTorch} 
-        and \tech{HuggingFace Transformers}
-  \item Implemented comprehensive CI/CD pipelines reducing average build times 
-        by \textbf{60\%}
-  \item Mentored two graduate interns; both received full-time return offers
-\end{itemize}
-
-% ========== TECHNICAL SKILLS ==========
-\section{Technical Skills}
-\begin{itemize}
-  \item \textbf{Programming Languages:} 
-        Python, Go, Java, JavaScript/TypeScript, SQL, Rust, Bash/Shell
-  \item \textbf{Frameworks \& Libraries:} 
-        PyTorch, TensorFlow, React, Django, FastAPI, Spring Boot, Apache Spark
-  \item \textbf{Infrastructure \& Cloud:} 
-        AWS, Docker, Kubernetes, Terraform, Ansible, Jenkins, GitLab CI/CD
-  \item \textbf{Databases:} 
-        PostgreSQL, MongoDB, Redis, Cassandra, Elasticsearch, MySQL
-  \item \textbf{Tools \& Platforms:} 
-        Git, Linux/Unix, VS Code, Jupyter, Grafana, Prometheus, LaTeX
-\end{itemize}
-
-% ========== PROJECTS ==========
-\section{Projects}
-
-\jobentry{Open-Source Infrastructure Monitoring}{2022 -- Present}
-{Personal Project}{}
-\begin{itemize}
-  \item Built a real-time monitoring solution for distributed systems, 
-        garnering \textbf{500+ stars} on GitHub
-  \item Currently used by several startups and small teams for 
-        infrastructure observability
-  \item \icon{github} \href{https://github.com/username/monitoring-tool}
-        {github.com/username/monitoring-tool}
-\end{itemize}
-
-\jobentry{High-Performance Distributed Task Queue}{2023}
-{Academic Project}{}
-\begin{itemize}
-  \item Implemented a task queue system in Go capable of processing 
-        \textbf{10,000 tasks per second} on modest hardware
-  \item Featured in the \textit{Go Weekly} newsletter for innovative 
-        concurrency patterns
-  \item Source code publicly available with comprehensive documentation
-\end{itemize}
-
-% ========== EDUCATION ==========
-\section{Education}
-\jobentry{Bachelor of Science in Computer Science}{2016 -- 2020}
-{University of Technology}{City, Country}
-\begin{itemize}
-  \item Graduated \textit{Magna Cum Laude} with final GPA of 3.8/4.0
-  \item Relevant coursework: Distributed Systems, Machine Learning, 
-        Database Design, Operating Systems, Computer Networks
-  \item Senior Thesis: ``Design and Implementation of a Distributed File System 
-        Supporting 10,000+ Concurrent Users''
-  \item Activities: Programming Team Captain, Open Source Club President
-\end{itemize}
-
-% ========== CERTIFICATIONS (Optional) ==========
-%\section{Certifications}
-%\begin{itemize}
-%  \item \textbf{AWS Certified Solutions Architect – Associate} (2023)
-%  \item \textbf{Google Professional Machine Learning Engineer} (2022)
-%  \item \textbf{CNCF Certified Kubernetes Administrator} (2021)
-%  \item \textbf{Microsoft Azure Fundamentals} (2020)
-%\end{itemize}
+% Load and include each section
+\input{sections/summary}
+\input{sections/experience}
+\input{sections/skills}
+\input{sections/projects}
+\input{sections/education}
+\input{sections/optional}  % Optional sections
 
 \end{document}
